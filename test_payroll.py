@@ -24,3 +24,7 @@ def test_extra_overtime_hours():
 def test_infinite_hours_rejected():
     with pytest.raises(ValueError):
         gross_pay(Decimal("Infinity"), Decimal("20"))
+
+def test_pay_rounded_to_cents():
+    result = gross_pay(Decimal("10.25"), Decimal("33.33"))
+    assert str(result) == "341.63"
