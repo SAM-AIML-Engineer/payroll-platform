@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP
 
 REGULAR_HOURS_LIMIT = Decimal("40")
-SECOUND_HOURS_LIMIT = Decimal("48")
+SECOND_HOURS_LIMIT = Decimal("48")
 OVERTIME_MULTIPLIER = Decimal ("1.50")
 EXCESS_OVERTIME_MULTIPLIER = Decimal ("2.00")
 
@@ -19,8 +19,8 @@ def gross_pay(hours:Decimal, rate:Decimal) -> Decimal:
             raise ValueError("rate cannot be negative")
 
     regular_hours = min (hours, REGULAR_HOURS_LIMIT)
-    overtimehours = max(min(hours, SECOUND_HOURS_LIMIT) - REGULAR_HOURS_LIMIT, Decimal("0"))
-    excess_overtimehours = max(hours - SECOUND_HOURS_LIMIT, Decimal("0"))
+    overtimehours = max(min(hours, SECOND_HOURS_LIMIT) - REGULAR_HOURS_LIMIT, Decimal("0"))
+    excess_overtimehours = max(hours - SECOND_HOURS_LIMIT, Decimal("0"))
 
     regular_pay = regular_hours * rate
     overtime_pay = overtimehours * rate * OVERTIME_MULTIPLIER
